@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>marketplace77.com</title>
+    <link rel="stylesheet" href="estilot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="panel light-theme">
+    <header class="encabezado">
+        <img id="logo" src="https://t3.ftcdn.net/jpg/15/42/36/70/360_F_1542367050_SZoMGWIucSzfa7PVy4WBmETrivUtBrEeF.jpg"
+            alt="Logo">
+        <h1>marketplace77</h1>
+        <button id="theme-toggle" class="theme-toggle">
+            <i class="fas fa-moon"></i> <span class="theme-text">Modo Oscuro</span>
+        </button>
+    </header>
+
+    <nav class="menu">
+        <a href="tienda.html">Inicio</a>
+        <a href="compras.html">Productos</a>
+        <a href="#opciones">Opciones</a>
+        <a href="acercade.html">Acerca de</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="" id="micesta-search"><span><i class="fa fa-search" aria-hidden="true"></i></span></a>
+        <a href="#micesta" id="micesta"><i class="fa fa-cart-plus" aria-hidden="true"></i> Mi Cesta <span
+                id="cart-count" class="cart-count">0</span></a>
+    </nav>
+
+    <main class="cuerpo">
+        <h2>Ofertas Relámpago!</h2>
+        <span>No te quedes con las ganas de comprar!</span>
+    </main>
+
+    <!-- Reverted to original structure: aside and principal are siblings -->
+    <aside class="barra">
+        <div class="vertodo">
+            <a href="#productos" class="productos"> Ver Todo </a>
+        </div>
+        <p>Productos</p>
+        <br>
+        <p>Trending en marketplace77</p>
+        <p>Estilos</p>
+        <ul>
+            <li>Sneakers</li>
+            <li>Zapatillas</li>
+            <li>Retro-Style</li>
+            <li>New Casual</li>
+            <li>Running</li>
+            <li>Exclusivas</li>
+            <li>Collabs</li>
+            <li>DROPS</li>
+            <li>Otros</li>
+        </ul>
+        <p>Marcas</p>
+        <ul>
+            <li>Nike</li>
+            <ul class="sublista">
+                <li>Jordan</li>
+                <li>LeBron</li>
+                <li>Kobe</li>
+                <li>Air Max</li>
+                <li>Nike SB</li>
+            </ul>
+            <li>Puma</li>
+            <ul class="sublista">
+                <li>RSX</li>
+                <li>Future Rider</li>
+            </ul>
+            <li>Adidas</li>
+            <ul class="sublista">
+                <li>Samba</li>
+                <li>Forum</li>
+                <li>Superstar</li>
+                <li>Gazelle</li>
+            </ul>
+            <li>New Balance</li>
+            <ul class="sublista">
+                <li>50 Series</li>
+                <li>90 Series</li>
+                <li>2000 Series</li>
+            </ul>
+            <li>Reebok</li>
+            <li>Skechers</li>
+            <li>Vans</li>
+            <li>ASICS</li>
+            <li>Converse</li>
+            <li>Under Armour</li>
+            <li>Otras</li>
+        </ul>
+    </aside>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-container">
+            <h2 class="contact-title">Contáctanos</h2>
+
+            <div class="contact-layout-wrapper">
+                <div class="infocontacto">
+                    <h3 class="info-title">Información de Contacto</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Carrera 15 #88-64, Valledupar, Colombia</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p>+57 1 123 4567</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>contacto@marketplace77.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Lunes a Viernes: 9:00 AM - 7:00 PM<br>Sábados: 10:00 AM - 5:00 PM</p>
+                    </div>
+
+                    <h3 class="info-title-social">Contacto en Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="formatocontacto">
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" rows="4" class="form-input"></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <footer class="piepagina">
+        <div class="subscripcion">
+            <div class="newsletter" id="tituloNewsletter">
+                <h2>NEWSLETTER</h2>
+                <p>Subscríbete a nuestra newsletter para recibir más información sobre futuras ofertas y eventos!</p>
+            </div>
+            <div class="newsletter" id="inscripcion">
+                <div class="info">
+                    <input name="email" type="email" class="email" id="email" placeholder="Escriba su e-mail">
+                    <select name="genero" id="genero" required>
+                        <option value="" disabled selected>Género</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                        <option value="NB">No binario</option>
+                        <option value="O">Otro</option>
+                    </select>
+                </div>
+                <div class="checkboxes">
+                    <input type="checkbox" id="edad" required>
+                    <label for="edad">Confirmo que soy mayor de edad</label>
+                    <br>
+                    <input type="checkbox" id="terminos" required></input>
+
+                    <label for="terminos">Confirmo que he leído los <a href="#acercade">Términos y Condiciones</a> de
+                        marketplace77.</label>
+                </div>
+                <input id="subscribirse" type="submit" value="Subscribirse">
+            </div>
+        </div>
+
+        <div class="secciones">
+            <div class="seccion">
+                <h2 class="tituloseccion">marketplace77 - Contacto</h2>
+                <br>
+                <ul class="listas">
+                    <li>
+                        <i class="fas fa-map-marker-alt fa-fw"></i>
+                        Valledupar - Colombia
+                    </li>
+                    <li>
+                        <i class="fa fa-phone fa-fw"></i>
+                        <a class="enlaces" href="tel: 057-320-202-02-02">+57-3179054328</a>
+                    </li>
+                    <li>
+                        <i class="fa fa-envelope mx-2"></i>
+                        <a class="enlaces" href="contacto@marketplace77.com">contacto@marketplace77.com</a>
+                    </li>
+                </ul>
+                <br>
+            </div>
+            <div class="seccion">
+                <h2 class="tituloseccion">Información de Productos</h2>
+                <ul class="listas">
+                    <li><a class="enlaces" href="compras.html">Guía de tallas</a></li>
+                    <li><a class="enlaces" href="compras.html">Seguimiento de compras</a></li>
+                    <li><a class="enlaces" href="compras.html">Información sobre promociones</a></li>
+                    <li><a class="enlaces" href="compras.html">Métodos de pago</a></li>
+                    <li><a class="enlaces" href="compras.html">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div class="seccion">
+                <h2 class="tituloseccion">Mas información</h2>
+                <ul class="listas">
+                    <li><a href="tienda.html">Inicio</a></li>
+                    <li><a href="compras.html">Productos</a></li>
+                    <li><a href="#opciones">Opciones</a></li>
+                    <li><a href="acercade.html">Acerca de</a></li>
+                    <li><a href="#micesta">Mi Cesta</a></li>
+                </ul>
+            </div>
+            <div class="seccion" id="seccionredes">
+                <h2 class="tituloseccion">Redes sociales</h2>
+                <ul class="listas">
+                    <li class="redes">
+                        <a class="enlaces" target="_blank" href="http://facebook.com/"><i class="fab fa-facebook-f"></i>
+                            Facebook</a>
+                    </li>
+                    <li class="redes">
+                        <a class="enlaces" target="_blank" href="http://instagram.com/"><i
+                                class="fab fa-instagram fa-lg fa-fw"> </i> Instagram</a>
+                    </li>
+                    <li class="redes">
+                        <a class="enlaces" target="_blank" href="http://twitter.com/"><i
+                                class="fab fa-twitter fa-lg fa-fw"></i> Twitter</a>
+                    </li>
+                    <li class="redes">
+                        <a class="enlaces" target="_blank" href="http://web.whatsapp.com/"><i
+                                class="fab fa-whatsapp fa-lg fa-fw"></i> WhatsApp</a>
+                    </li>
+                    <li class="redes">
+                        <a class="enlaces" target="_blank" href="http://youtube.com/"><i
+                                class="fab fa-youtube fa-lg fa-fw"></i> YouTube</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+        <br>
+        <br>
+        <div class="copyright">
+            &copy; 2025 - MarketplaceMedia/Juan Camilo Maestre Luquez
+        </div>
+
+    </footer>
+
+    <!-- Product Size Selection Modal -->
+    <div id="size-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-product-name"></h3>
+            <p>Precio: <span id="modal-product-price"></span></p>
+            <div class="size-options" id="size-options">
+                <!-- Sizes will be dynamically added here -->
+            </div>
+            <button id="add-to-cart-modal-btn">Agregar al Carrito</button>
+        </div>
+    </div>
+
+    <!-- Custom Alert/Confirmation Modal -->
+    <div id="custom-alert-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button-alert">&times;</span>
+            <p id="custom-alert-message"></p>
+            <button id="custom-alert-ok-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Shopping Cart View Modal -->
+    <div id="cart-view-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button-cart">&times;</span>
+            <h3>Tu Cesta de Compras</h3>
+            <ul id="cart-items-list">
+                <!-- Cart items will be dynamically added here -->
+            </ul>
+            <p>Total: <span id="cart-total">0,00 COP</span></p>
+            <div class="cart-actions">
+                <button id="clear-cart-btn">Vaciar Cesta</button>
+                <button id="checkout-btn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tienda.js"></script>
+</body>
+
+</html>
