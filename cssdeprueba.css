@@ -1,0 +1,1247 @@
+/* General Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Define CSS variables for themes */
+:root {
+    /* Light Mode Colors (default) */
+    --background-color: rgb(193, 231, 231);
+    --text-color: black;
+    --header-bg: teal;
+    --header-text: whitesmoke;
+    --menu-bg: rgb(4, 190, 190);
+    --menu-text: black;
+    --menu-hover-color: rgb(0, 70, 128);
+    --main-bg: rgba(0, 128, 128, 0.374);
+    --main-text-shadow: 1px 2px 3px black;
+    --aside-bg-gradient-start: rgba(0, 128, 128, 0.374);
+    --aside-bg-gradient-end: rgb(193, 231, 231);
+    --barra-border-color: black;
+    --vertodo-bg: rgba(0, 128, 128, 0.374);
+    --vertodo-text: black;
+    --vertodo-hover-bg: rgba(0, 0, 0, 0.589);
+    --vertodo-hover-text: rgb(255, 255, 255);
+    --barra-li-hover: rgb(0, 70, 128);
+    --sublista-li-hover: rgb(7, 94, 82);
+    --card-bg: rgb(185, 220, 207);
+    --card-shadow: 0 2px 10px black;
+    --card-button-bg: rgb(59, 117, 218);
+    --card-button-text: rgb(255, 255, 255);
+    --card-button-hover-bg: rgb(4, 190, 190);
+    --card-button-hover-text: white;
+    --footer-subscription-bg: black;
+    --newsletter-h2-color: rgb(4, 190, 190);
+    --newsletter-text-color: rgb(255, 255, 255);
+    --subscribe-button-bg: rgb(4, 190, 190);
+    --subscribe-button-text: rgb(255, 255, 255);
+    --subscribe-button-hover-bg: rgb(59, 117, 218);
+    --secciones-bg: rgb(4, 190, 190);
+    --seccion-border-color: black;
+    --seccion-link-color: black;
+    --seccion-link-hover-color: white;
+    --copyright-bg: teal;
+    --copyright-text: whitesmoke;
+
+    /* Modal specific colors */
+    --modal-bg: rgba(0, 0, 0, 0.7);
+    --modal-content-bg: var(--background-color);
+    --modal-text-color: var(--text-color);
+    --modal-button-bg: var(--card-button-bg); /* Re-using card button vars */
+    --modal-button-text: var(--card-button-text); /* Re-using card button vars */
+    --modal-button-hover-bg: var(--card-button-hover-bg); /* Re-using card button vars */
+    --modal-button-hover-text: var(--card-button-hover-text); /* Re-using card button vars */
+    --size-button-bg: var(--card-button-bg); /* Use card button bg for size buttons */
+    --size-button-text: var(--card-button-text); /* Use card button text for size buttons */
+    --size-button-hover-bg: var(--card-button-hover-bg); /* Use card button hover for size buttons */
+    --size-button-hover-text: var(--card-button-hover-text); /* Use card button hover text for size buttons */
+    --size-button-selected-bg: var(--menu-hover-color);
+    --size-button-selected-text: white;
+    --cart-item-border: #ccc;
+
+    /* Cart Count Specific Colors (Light Mode) */
+    --cart-count-bg-light: rgb(4, 190, 190); /* Teal-like */
+    --cart-count-text-light: black;
+
+    /* Remove button specific colors */
+    --remove-button-bg: #dc3545; /* Red for remove */
+    --remove-button-text: white;
+    --remove-button-hover-bg: #c82333;
+}
+
+/* Dark Mode Overrides */
+body.dark-theme {
+    --background-color: #333;
+    --text-color: #f0f0f0;
+    --header-bg: #1a1a1a;
+    --header-text: rgb(4, 190, 190);
+    --menu-bg: #222;
+    --menu-text: #e0e0e0;
+    --menu-hover-color: #f2a900;
+    --main-bg: #444;
+    --main-text-shadow: 1px 2px 3px black; /* Retained black shadow for dark mode as per previous request */
+    --aside-bg-gradient-start: #555;
+    --aside-bg-gradient-end: #333;
+    --barra-border-color: #888;
+    --vertodo-bg: #666;
+    --vertodo-text: #f0f0f0;
+    --vertodo-hover-bg: #999;
+    --vertodo-hover-text: black;
+    --barra-li-hover: #f2a900;
+    --sublista-li-hover: #ffcc00;
+    --card-bg: #555;
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    --card-button-bg: rgb(4, 190, 190);
+    --card-button-text: black;
+    --card-button-hover-bg: rgb(59, 117, 218);
+    --card-button-hover-text: white;
+    --footer-subscription-bg: #000;
+    --newsletter-h2-color: #f2a900;
+    --newsletter-text-color: #e0e0e0;
+    --subscribe-button-bg: #f2a900;
+    --subscribe-button-text: #333;
+    --subscribe-button-hover-bg: #ffcc00;
+    --secciones-bg: #222;
+    --seccion-border-color: #888;
+    --seccion-link-color: #e0e0e0; /* This is the color for li items in dark mode */
+    --seccion-link-hover-color: #f2a900;
+    --copyright-bg: #1a1a1a;
+    --copyright-text: rgb(4, 190, 190);
+
+    /* Modal specific colors for dark mode */
+    --modal-content-bg: var(--background-color);
+    --modal-text-color: var(--text-color);
+    --size-button-bg: var(--card-button-bg); /* Use card button bg for size buttons */
+    --size-button-text: var(--card-button-text); /* Use card button text for size buttons */
+    --size-button-hover-bg: var(--card-button-hover-bg); /* Use card button hover for size buttons */
+    --size-button-hover-text: var(--card-button-hover-text); /* Use card button hover text for size buttons */
+    --size-button-selected-bg: var(--menu-hover-color);
+    --size-button-selected-text: black;
+    --cart-item-border: #666;
+
+    /* Cart Count Specific Colors (Dark Mode) */
+    --cart-count-bg-dark: #f2a900; /* Orange-like in dark mode */
+    --cart-count-text-dark: black;
+
+    /* Remove button specific colors for dark mode */
+    --remove-button-bg: #8b0000; /* Darker red for remove */
+    --remove-button-text: white;
+    --remove-button-hover-bg: #a00000;
+}
+
+/* Apply variables to existing elements */
+body.panel {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
+    padding: 0;
+    background-color: var(--background-color);
+    transition: background-color 0.5s ease, color 0.5s ease; /* Smooth transition */
+}
+
+.encabezado {
+    background-color: var(--header-bg);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: var(--header-text);
+    border: 2px solid var(--barra-border-color);
+    border-bottom: none;
+    grid-area: encabezado;
+    position: relative;
+    display: flex; /* Make it a flex container */
+    justify-content: space-between; /* Space out items */
+    align-items: center; /* Vertically align items */
+    padding-right: 20px; /* Add padding to the right for the button */
+}
+
+.encabezado h1 {
+    padding: 40px;
+    text-align: center;
+    font-size: 3rem;
+    font-style: italic;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: var(--header-text);
+    text-shadow: 1px 2px 3px black; /* Keep black for shadow as it contrasts well */
+    flex-grow: 1; /* Allow h1 to take available space */
+}
+
+.encabezado img {
+    margin: 20px;
+    width: 100px;
+    aspect-ratio: 1/1;
+    border-radius: 50px;
+    opacity: 0.9;
+    float: left; /* You might not need float with flexbox, consider removing if issues arise */
+}
+
+.cuerpo {
+    background-color: var(--main-bg);
+    color: var(--text-color);
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    grid-area: cuerpo;
+    border: 2px solid var(--barra-border-color);
+    border-top: none;
+    color: var(--newsletter-text-color); /* Assuming this is for white text */
+    text-shadow: var(--main-text-shadow);
+    transition: background 0.8s ease;
+    /* You might need different images for light/dark mode for background-image,
+       or remove it if it doesn't fit the dark theme. For now, it stays as is. */
+    background-image: url(images/Prueba1.jpg);
+}
+
+/* Reverted: Removed .content-wrapper CSS */
+
+
+.principal {
+    padding: 20px;
+    display: grid;
+    gap: 10px;
+    grid-template:
+        "Seccion 1"
+        "Seccion 2"
+        "Seccion 3"
+        "Seccion 4"
+        "Seccion 5"
+        "Seccion 6";
+    border-left: 0.5px solid var(--barra-border-color);
+    border-right: 0.5px solid var(--barra-border-color);
+    border-top: none;
+}
+
+.menu {
+    text-align: center;
+    background-color: var(--menu-bg);
+    color: var(--menu-text);
+    padding: 20px;
+    grid-area: menu;
+    border: 2px solid var(--barra-border-color);
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    overflow: visible;
+    display: flex; /* Make menu items flex for better spacing */
+    justify-content: center; /* Center menu items */
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+.menu a {
+    color: var(--menu-text);
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    grid-area: menu;
+    transition: color 0.3s ease, font-size 0.3s ease, border-bottom 0.3s ease, padding 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--menu-hover-color);
+    font-size: large;
+    border-bottom: 1px solid var(--menu-hover-color);
+    border-radius: 3px;
+    padding: 3px; /* Corrected padding to 3px */
+}
+
+
+#micesta {
+    float: right;
+}
+
+/* Styles for the Aside Bar (Restored) */
+.barra {
+    float: right;
+    display: inline;
+    background-color: var(--aside-bg-gradient-start); /* fallback for gradient */
+    border-left: none; /* This was present in original */
+    padding: 5px;
+    height: auto; /* Allow height to adjust */
+    background-image: linear-gradient(var(--aside-bg-gradient-start), var(--aside-bg-gradient-end));
+}
+
+.vertodo {
+    float: right;
+    background-color: var(--vertodo-bg);
+    text-decoration: none;
+    font-weight: lighter;
+    font-size: smaller;
+    padding: 2px;
+    transition: background 0.8s ease-in, color 0.8s ease-in;
+    font-style: italic;
+}
+
+.vertodo a {
+    text-decoration: none;
+    color: var(--vertodo-text);
+}
+
+.vertodo:hover {
+    background-color: var(--vertodo-hover-bg);
+    color: var(--vertodo-hover-text);
+}
+
+.vertodo a:hover {
+    background-color: var(--vertodo-hover-bg);
+    color: var(--vertodo-hover-text);
+}
+
+.barra p {
+    font-weight: bolder;
+    font-style: italic;
+    color: var(--text-color); /* Ensure text color changes with theme */
+}
+
+.barra li {
+    list-style: none;
+    padding-left: 10px;
+    color: var(--seccion-link-color); /* This uses the variable for consistency */
+    transition: color 0.3s ease;
+}
+
+.barra li:hover {
+    color: var(--barra-li-hover);
+    font-weight: bold;
+    font-size: large;
+}
+
+.sublista {
+    display: none;
+    list-style: none;
+    padding-left: 20px;
+}
+
+.sublista li:hover {
+    color: var(--sublista-li-hover);
+    font-weight: bold;
+    font-size: large;
+}
+
+
+/* Diseño de Ofertas*/
+.oferta {
+    margin: 20px;
+}
+
+.oferta h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-color); /* Ensure heading color changes with theme */
+}
+
+.cont-tarjetas {
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tarjeta {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 10px;
+    width: 350px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.5s ease, background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.tarjeta img {
+    width: 90%;
+    border-radius: 10px;
+    border: 1px solid gray; /* Consider making this color a variable */
+    margin-top: 5px;
+    aspect-ratio: 1/1;
+}
+
+.tarjeta button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: var(--card-button-bg);
+    color: var(--card-button-text);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.5s ease, color 0.5s ease;
+    width: 75%;
+    border: none;
+    cursor: pointer;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+}
+
+.tarjeta img:hover {
+    opacity: 0.75;
+}
+
+.tarjeta button:hover {
+    background-color: var(--card-button-hover-bg);
+    color: var(--card-button-hover-text);
+}
+
+.tarjeta label {
+    display: inline-block;
+    color: var(--text-color); /* Ensure label color changes with theme */
+}
+
+/* Styles for .acerca section */
+.acerca {
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow: hidden;
+    margin-left: 0; /* Adjusted as aside is removed from this specific page */
+}
+
+.acerca .containeracerca {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--main-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.dark-theme .acerca .containeracerca {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.acerca .cuerpoacerca {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+@media (min-width: 768px) {
+    .acerca .cuerpoacerca {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+    .acerca .cuerpoacerca .img:nth-of-type(1) {
+        order: 1;
+    }
+    .acerca .cuerpoacerca .parrafoacerca:nth-of-type(1) {
+        order: 2;
+    }
+    .acerca .cuerpoacerca .parrafoacerca:nth-of-type(2) {
+        order: 3;
+    }
+    .acerca .cuerpoacerca .img:nth-of-type(2) {
+        order: 4;
+    }
+}
+
+
+.acerca .parrafoacerca {
+    padding: 15px;
+    text-align: justify;
+}
+
+.acerca .tituloacerca {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: var(--text-color);
+    transition: color 0.5s ease;
+}
+
+.acerca .textoacerca {
+    font-size: 1em;
+    line-height: 1.6;
+    color: var(--text-color);
+    transition: color 0.5s ease;
+}
+
+.acerca .img {
+    text-align: center;
+}
+
+.acerca .imagenacercade {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.5s ease;
+}
+
+.dark-theme .acerca .imagenacercade {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+
+/* --- Contact Section Styles (Float-Based) --- */
+.contact-section {
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.contact-container {
+    max-width: 1200px; /* Set a max-width for the content */
+    margin: 0 auto; /* Center the container */
+    padding: 20px;
+    background-color: var(--main-bg); /* Use a themed background */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    overflow: hidden; /* Important: This acts as a clearfix for floated children */
+}
+
+.dark-theme .contact-container {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); /* Darker shadow for dark mode */
+}
+
+.contact-title {
+    font-size: 2.5em; /* Adjusted size */
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px; /* Increased margin for separation */
+    color: var(--text-color);
+    transition: color 0.5s ease;
+}
+
+
+.infocontacto,
+.formatocontacto {
+    float: left; /* Make them float side-by-side */
+    width: 48%; /* Each takes slightly less than half to allow for gap */
+    padding: 20px;
+    background-color: var(--card-bg); /* Use card background for these blocks */
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    margin-bottom: 20px; /* Space when stacked on mobile */
+    color: var(--text-color); /* Ensure text color changes with theme */
+}
+
+.infocontacto {
+    margin-right: 4%; /* Space between infocontacto and formatocontacto */
+}
+
+/* Specific styling for content within infocontacto */
+.infocontacto .info-title,
+.infocontacto .info-title-social {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.infocontacto .info-item {
+    display: flex; /* Use flex for icon and text alignment */
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.infocontacto .info-item i {
+    color: var(--menu-hover-color); /* Use a themed color for icons */
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.infocontacto .info-item p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.infocontacto .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.infocontacto .social-icon {
+    color: var(--menu-hover-color); /* Themed color for social icons */
+    font-size: 2em;
+    transition: color 0.3s ease;
+}
+
+.infocontacto .social-icon:hover {
+    color: var(--menu-hover-color); /* Darker shade on hover */
+    filter: brightness(1.2); /* Slightly brighter on hover */
+}
+
+/* Specific styling for content within formatocontacto (the form) */
+.formatocontacto .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formatocontacto .form-group {
+    margin-bottom: 10px;
+}
+
+.formatocontacto .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.formatocontacto .form-input {
+    width: 100%;
+    padding: 12px; /* Increased padding */
+    border: 2px solid var(--barra-border-color); /* Thicker border */
+    border-radius: 8px; /* More rounded corners */
+    background-color: var(--background-color); /* Themed background */
+    color: var(--text-color); /* Themed text color */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1.1em; /* Slightly larger font */
+}
+
+.formatocontacto .form-input:focus {
+    outline: none;
+    border-color: var(--menu-hover-color); /* Highlight on focus */
+    box-shadow: 0 0 0 3px rgba(0, 70, 128, 0.3); /* Softer, larger shadow on focus */
+}
+
+.formatocontacto .submit-button {
+    padding: 12px 25px;
+    background-color: var(--card-button-bg);
+    color: var(--card-button-text);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    align-self: flex-start; /* Align button to the start of the form */
+}
+
+.formatocontacto .submit-button:hover {
+    background-color: var(--card-button-hover-bg);
+    color: var(--card-button-hover-text);
+}
+
+/* Responsive adjustments for float-based layout */
+@media (max-width: 768px) {
+    .infocontacto,
+    .formatocontacto {
+        float: none; /* Remove float for stacking */
+        width: 100%; /* Full width on small screens */
+        margin-right: 0; /* Remove margin when stacked */
+    }
+}
+
+/* --- End Contact Section Styles (Float-Based) --- */
+
+
+.subscripcion {
+    padding: 25px;
+    border: none; /* Removed border */
+    overflow: hidden;
+    background-color: var(--footer-subscription-bg);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.newsletter {
+    float: left;
+    width: 50%;
+}
+
+.subscripcion h2 {
+    color: var(--newsletter-h2-color);
+}
+
+.subscripcion p,
+.subscripcion label,
+.subscripcion a {
+    color: var(--newsletter-text-color);
+}
+
+.newsletter .email,
+.newsletter #genero {
+    width: 50%;
+    padding: 8px;
+    margin-bottom: 5px;
+    border: 1px solid var(--barra-border-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+/* New rule for checkboxes */
+.checkboxes input[type="checkbox"] {
+    background-color: var(--background-color);
+    border: 1px solid var(--barra-border-color);
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* Style for checked state */
+.checkboxes input[type="checkbox"]:checked {
+    background-color: var(--menu-hover-color);
+    border-color: var(--menu-hover-color);
+}
+
+/* Basic checkmark for checked state */
+.checkboxes input[type="checkbox"]:checked::before {
+    content: '\2713';
+    display: block;
+    color: var(--subscribe-button-text);
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+}
+
+
+input[type="submit"] {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: var(--subscribe-button-bg);
+    color: var(--subscribe-button-text);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.5s ease, color 0.5s ease;
+    width: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--subscribe-button-hover-bg);
+    color: var(--card-button-hover-text);
+}
+
+.secciones {
+    padding: 25px;
+    border: none; /* Removed border */
+    overflow: hidden;
+    background-color: var(--secciones-bg);
+    transition: background-color 0.5s ease;
+}
+
+.seccion {
+    float: left;
+    width: 25%;
+    padding: 25px;
+    text-align: center;
+    border-right: 2px solid var(--seccion-border-color);
+    transition: border-color 0.5s ease;
+}
+
+#seccionredes {
+    border-right: none;
+}
+
+.listas li {
+    list-style: none;
+    padding-left: 10px;
+    color: var(--seccion-link-color);
+    transition: color 0.3s ease;
+}
+
+.listas li:hover {
+    color: var(--seccion-link-hover-color);
+    font-weight: bold;
+}
+
+.seccion .listas li a {
+    color: var(--seccion-link-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.seccion .listas li a:hover {
+    color: var(--seccion-link-hover-color);
+}
+
+/* Fix for h2 text in .seccion part of the footer */
+.seccion h2.tituloseccion {
+    color: black;
+}
+
+body.dark-theme .seccion h2.tituloseccion {
+    color: var(--seccion-link-color);
+}
+
+
+.copyright {
+    text-align: center;
+    background-color: var(--copyright-bg);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: bolder;
+    color: var(--copyright-text);
+    padding: 20px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+
+/* Theme toggle button styling */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: var(--header-text);
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Specific hover for dark mode to ensure contrast */
+body.dark-theme .theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle i {
+    font-size: 1.5em;
+    pointer-events: none;
+}
+
+/* Responsive adjustments for the button */
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        text-align: center;
+        padding-right: 0;
+        padding-bottom: 10px;
+    }
+
+    .encabezado h1 {
+        padding: 10px 0;
+    }
+
+    .encabezado img {
+        margin: 10px auto;
+        float: none;
+    }
+
+    .theme-toggle {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .theme-toggle .theme-text {
+        display: none;
+    }
+    .theme-toggle {
+        padding: 5px 10px;
+    }
+
+    /* Responsive adjustments for overall layout */
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto 1fr auto;
+    }
+
+    .menu {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .menu a {
+        padding: 10px;
+        margin: 5px 0;
+    }
+
+    /* Restored .barra related media queries */
+    .barra {
+        height: auto;
+        border-left: 2px solid var(--barra-border-color);
+        border-top: 2px solid var(--barra-border-color);
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--barra-border-color);
+    }
+
+    .principal {
+        width: 100%;
+        float: none;
+        border-left: none;
+        border-right: none;
+    }
+
+    .newsletter,
+    .seccion {
+        width: 100%;
+        float: none;
+        border-right: none;
+    }
+
+    .newsletter#inscripcion .info {
+        flex-direction: column;
+    }
+
+    .newsletter .email,
+    .newsletter #genero,
+    input[type="submit"] {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+    }
+
+    .seccion {
+        border-bottom: 1px solid var(--seccion-border-color);
+    }
+
+    #seccionredes {
+        border-bottom: none;
+    }
+}
+
+/* Additional adjustments for very small screens if needed */
+@media (max-width: 480px) {
+    .encabezado h1 {
+        font-size: 2rem;
+    }
+
+    .encabezado img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .tarjeta {
+        width: 100%;
+    }
+}
+
+/* Styles for the Modal (Popup Menu) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-bg); /* Use theme variable */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--modal-content-bg); /* Use theme variable */
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    color: var(--modal-text-color); /* Use theme variable */
+    text-align: center;
+}
+
+.close-button, .close-button-alert, .close-button-cart {
+    color: var(--text-color); /* Use theme variable */
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease; /* Smooth transition for hover */
+}
+
+.close-button:hover,
+.close-button:focus,
+.close-button-alert:hover,
+.close-button-alert:focus,
+.close-button-cart:hover,
+.close-button-cart:focus {
+    color: var(--menu-hover-color); /* Use theme variable */
+    text-decoration: none;
+}
+
+/* Cart count styling */
+.cart-count {
+    background-color: var(--cart-count-bg-light); /* Teal-like in light mode */
+    color: var(--cart-count-text-light); /* Black text in light mode */
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7em;
+    vertical-align: super;
+    margin-left: 5px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Dark mode specific for cart count */
+body.dark-theme .cart-count {
+    background-color: var(--cart-count-bg-dark); /* Orange-like in dark mode */
+    color: var(--cart-count-text-dark); /* Black text in dark mode */
+}
+
+
+/* Cart View Modal Specific Styles */
+#cart-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    max-height: 300px; /* Limit height for scroll if many items */
+    overflow-y: auto; /* Enable scrolling for long lists */
+    text-align: left;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cart-item-border); /* Use theme variable */
+    color: var(--modal-text-color); /* Use theme variable */
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-info {
+    flex-grow: 1;
+    display: flex; /* Enable flex for image and text alignment */
+    align-items: center;
+    gap: 10px; /* Space between image and text */
+}
+
+.cart-item-thumbnail {
+    width: 50px; /* Small thumbnail size */
+    height: 50px;
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    border-radius: 5px; /* Slightly rounded corners for the thumbnail */
+    border: 1px solid #eee; /* Light border for the thumbnail */
+}
+
+.cart-item-price {
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+#cart-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 20px;
+    color: var(--modal-text-color); /* Use theme variable */
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+/* Button styling for popups to match .add-to-cart-btn */
+#add-to-cart-modal-btn,
+#custom-alert-ok-btn,
+#clear-cart-btn,
+#checkout-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: var(--modal-button-bg); /* Using modal button vars */
+    color: var(--modal-button-text); /* Using modal button vars */
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.5s ease, color 0.5s ease;
+    width: auto; /* Allow width to adjust based on content */
+    min-width: 120px; /* Ensure a minimum width */
+    border: none;
+    cursor: pointer;
+    font-size: 1em; /* Adjust font size if needed */
+}
+
+#add-to-cart-modal-btn:hover,
+#custom-alert-ok-btn:hover,
+#clear-cart-btn:hover,
+#checkout-btn:hover {
+    background-color: var(--modal-button-hover-bg); /* Using modal button hover vars */
+    color: var(--modal-button-hover-text); /* Using modal button hover vars */
+}
+
+/* Specific adjustment for cart action buttons to space them out */
+.cart-actions button {
+    margin: 0 5px; /* Add some margin between buttons */
+}
+
+/* Styling for size option buttons */
+.size-options button {
+    padding: 10px 15px;
+    border: 1px solid var(--card-button-bg); /* Use a themed border */
+    border-radius: 5px;
+    background-color: var(--size-button-bg); /* Themed background */
+    color: var(--size-button-text); /* Themed text color */
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    min-width: 60px;
+    font-weight: bold; /* Make size text bold */
+}
+
+.size-options button:hover {
+    background-color: var(--size-button-hover-bg);
+    color: var(--size-button-hover-text);
+    border-color: var(--size-button-hover-bg);
+}
+
+.size-options button.selected {
+    background-color: var(--size-button-selected-bg);
+    color: var(--size-button-selected-text);
+    border-color: var(--size-button-selected-bg);
+    font-weight: bold;
+}
+
+/* Styling for remove item button in cart popup */
+.remove-item-btn {
+    background-color: var(--remove-button-bg);
+    color: var(--remove-button-text);
+    border: none;
+    border-radius: 50%; /* Make it circular */
+    width: 25px; /* Small fixed width */
+    height: 25px; /* Small fixed height */
+    font-size: 1em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+    margin-left: 10px; /* Space from item price */
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.remove-item-btn:hover {
+    background-color: var(--remove-button-hover-bg);
+}
+
+/* Filter Modal Styles */
+.filter-modal .modal-content {
+    background-color: var(--modal-content-bg); /* Use theme variable */
+    max-width: 600px; /* Adjust max-width for filter modal */
+    text-align: left; /* Align content to the left */
+}
+
+.filter-modal h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--modal-text-color);
+}
+
+.filter-options-group {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--cart-item-border); /* Separator between groups */
+}
+
+.filter-options-group:last-of-type {
+    border-bottom: none; /* No border for the last group */
+}
+
+.filter-options-group h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: var(--modal-text-color);
+}
+
+.filter-checkbox-group {
+    display: flex;
+    flex-wrap: wrap; /* Allow checkboxes to wrap */
+    gap: 10px; /* Space between checkbox items */
+}
+
+.filter-checkbox-group .checkbox-item {
+    display: flex;
+    align-items: center;
+    min-width: 120px; /* Ensure a minimum width for each checkbox item */
+}
+
+.filter-checkbox-group input[type="checkbox"] {
+    /* Custom checkbox styling */
+    appearance: none; /* Hide default checkbox */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--text-color); /* Border color based on theme */
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 8px;
+    position: relative;
+    flex-shrink: 0; /* Prevent shrinking */
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-checkbox-group input[type="checkbox"]:checked {
+    background-color: var(--menu-hover-color); /* Fill with accent color when checked */
+    border-color: var(--menu-hover-color);
+}
+
+.filter-checkbox-group input[type="checkbox"]:checked::after {
+    /* Custom checkmark */
+    content: '\2713'; /* Unicode checkmark */
+    font-size: 14px;
+    color: var(--size-button-selected-text); /* Use theme variable for checkmark color */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.filter-checkbox-group .checkbox-label {
+    color: var(--modal-text-color);
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+#filter-apply-btn {
+    display: block; /* Make it a block button */
+    width: 100%; /* Full width */
+    margin-top: 30px; /* Space above button */
+    padding: 12px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: var(--modal-button-bg); /* Use theme variable */
+    color: var(--modal-button-text); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#filter-apply-btn:hover {
+    background-color: var(--modal-button-hover-bg); /* Use theme variable */
+    color: var(--modal-button-hover-text); /* Use theme variable */
+}
+
+/* Close button for filter modal */
+.close-button-filter {
+    color: var(--text-color); /* Use theme variable */
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button-filter:hover,
+.close-button-filter:focus {
+    color: var(--menu-hover-color); /* Use theme variable */
+    text-decoration: none;
+}

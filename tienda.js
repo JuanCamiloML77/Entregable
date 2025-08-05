@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Get modal elements
     const sizeModal = document.getElementById('size-modal');
-    const closeModalButtons = document.querySelectorAll('.close-button');
+    const closeModalButtons = document.querySelectorAll('.close-button'); // For size modal
     const modalProductName = document.getElementById('modal-product-name');
     const modalProductPrice = document.getElementById('modal-product-price');
     const sizeOptionsContainer = document.getElementById('size-options');
@@ -27,12 +27,31 @@ document.addEventListener('DOMContentLoaded', function() {
     const clearCartBtn = document.getElementById('clear-cart-btn');
     const checkoutBtn = document.getElementById('checkout-btn');
 
+    // Filter Modal elements
+    const filterOptionsLink = document.getElementById('filter-options-link');
+    const filterModal = document.getElementById('filter-modal');
+    const closeFilterButton = document.querySelector('.close-button-filter');
+    const stylesOptionsContainer = document.getElementById('styles-options-container');
+    const brandsOptionsContainer = document.getElementById('brands-options-container');
+    const filterApplyBtn = document.getElementById('filter-apply-btn');
+
 
     let currentProduct = {}; // To store the product being added to cart
     let selectedSize = null; // To store the selected size
 
     // Available shoe sizes (can be fetched from a database in a real application)
     const availableSizes = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
+
+    // Data for filter options, mirroring the aside bar content
+    const filterOptions = {
+        Estilos: [
+            'Sneakers', 'Zapatillas', 'Retro-Style', 'New Casual', 'Running',
+            'Exclusivas', 'Collabs', 'DROPS', 'Otros'
+        ],
+        Marcas: [
+            'Nike', 'Puma', 'Adidas', 'New Balance', 'Reebok', 'Skechers', 'Vans', 'ASICS', 'Converse', 'Under Armour', 'Otras'
+        ]
+    };
 
     // Function to set the theme and update button text/icon
     function setTheme(theme) {
@@ -248,6 +267,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (event.target == cartViewModal) {
             cartViewModal.style.display = 'none';
         }
+        if (event.target == filterModal) { // Close filter modal on outside click
+            filterModal.style.display = 'none';
+        }
     });
 
     // Add to cart from modal button
@@ -307,4 +329,77 @@ document.addEventListener('DOMContentLoaded', function() {
         renderCartItems();
         cartViewModal.style.display = 'none';
     });
+
+    // --- Filter Modal Functionality ---
+
+    // Function to populate the filter modal with checkboxes
+    function populateFilterModal() {
+        stylesOptionsContainer.innerHTML = ''; // Clear existing styles
+        brandsOptionsContainer.innerHTML = ''; // Clear existing brands
+
+        // Populate Styles
+        filterOptions.Estilos.forEach(style => {
+            const checkboxItem = document.createElement('div');
+            checkboxItem.classList.add('checkbox-item');
+            checkboxItem.innerHTML = `
+                <input type="checkbox" id="style-${style.replace(/\s+/g, '-')}" value="${style}">
+                <label for="style-${style.replace(/\s+/g, '-')}" class="checkbox-label">${style}</label>
+            `;
+            stylesOptionsContainer.appendChild(checkboxItem);
+        });
+
+        // Populate Brands
+        filterOptions.Marcas.forEach(brand => {
+            const checkboxItem = document.createElement('div');
+            checkboxItem.classList.add('checkbox-item');
+            checkboxItem.innerHTML = `
+                <input type="checkbox" id="brand-${brand.replace(/\s+/g, '-')}" value="${brand}">
+                <label for="brand-${brand.replace(/\s+/g, '-')}" class="checkbox-label">${brand}</label>
+            `;
+            brandsOptionsContainer.appendChild(checkboxItem);
+        });
+    }
+
+    // Event listener for "Opciones" link to open filter modal
+    if (filterOptionsLink) {
+        filterOptionsLink.addEventListener('click', (event) => {
+            event.preventDefault(); // Prevent default link behavior
+            populateFilterModal(); // Populate options before showing
+            filterModal.style.display = 'flex'; // Show the filter modal
+        });
+    }
+
+    // Close filter modal when close button is clicked
+    if (closeFilterButton) {
+        closeFilterButton.addEventListener('click', () => {
+            filterModal.style.display = 'none';
+        });
+    }
+
+    // Event listener for "Filtrar" button in the filter modal
+    if (filterApplyBtn) {
+        filterApplyBtn.addEventListener('click', () => {
+            const selectedStyles = [];
+            document.querySelectorAll('#styles-options-container input[type="checkbox"]:checked').forEach(checkbox => {
+                selectedStyles.push(checkbox.value);
+            });
+
+            const selectedBrands = [];
+            document.querySelectorAll('#brands-options-container input[type="checkbox"]:checked').forEach(checkbox => {
+                selectedBrands.push(checkbox.value);
+            });
+
+            // Construct URL parameters
+            const params = new URLSearchParams();
+            if (selectedStyles.length > 0) {
+                params.append('styles', selectedStyles.join(','));
+            }
+            if (selectedBrands.length > 0) {
+                params.append('brands', selectedBrands.join(','));
+            }
+
+            // Redirect to compras.html with filter parameters
+            window.location.href = `compras.html?${params.toString()}`;
+        });
+    }
 });

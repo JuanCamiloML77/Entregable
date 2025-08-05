@@ -22,7 +22,7 @@
     <nav class="menu">
         <a href="tienda.html">Inicio</a>
         <a href="compras.html">Productos</a>
-        <a href="#opciones">Opciones</a>
+        <a href="#opciones" id="filter-options-link">Opciones</a>
         <a href="acercade.html">Acerca de</a>
         <a href="contacto.html">Contacto</a>
         <a href="" id="micesta-search"><span><i class="fa fa-search" aria-hidden="true"></i></span></a>
@@ -274,6 +274,27 @@
                 <button id="clear-cart-btn">Vaciar Cesta</button>
                 <button id="checkout-btn">Proceder al Pago</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div id="filter-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button-filter">&times;</span>
+            <h3>Filtrar Productos</h3>
+            <div class="filter-options-group">
+                <h4>Estilos</h4>
+                <div id="styles-options-container" class="filter-checkbox-group">
+                    <!-- Styles checkboxes will be dynamically added here -->
+                </div>
+            </div>
+            <div class="filter-options-group">
+                <h4>Marcas</h4>
+                <div id="brands-options-container" class="filter-checkbox-group">
+                    <!-- Brands checkboxes will be dynamically added here -->
+                </div>
+            </div>
+            <button id="filter-apply-btn">Filtrar</button>
         </div>
     </div>
 

@@ -931,13 +931,13 @@ body.dark-theme .theme-toggle:hover {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: var(--modal-bg); /* Use theme variable */
     justify-content: center;
     align-items: center;
 }
 
 .modal-content {
-    background-color: #fefefe;
+    background-color: var(--modal-content-bg); /* Use theme variable */
     margin: auto;
     padding: 20px;
     border: 1px solid #888;
@@ -946,16 +946,20 @@ body.dark-theme .theme-toggle:hover {
     max-width: 500px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     position: relative;
+    color: var(--modal-text-color); /* Use theme variable */
+    text-align: center;
 }
 
 .close-button, .close-button-alert, .close-button-cart {
-    color: #aaa;
+    color: var(--text-color); /* Use theme variable */
     float: right;
     font-size: 28px;
     font-weight: bold;
     position: absolute;
     top: 10px;
     right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease; /* Smooth transition for hover */
 }
 
 .close-button:hover,
@@ -964,20 +968,26 @@ body.dark-theme .theme-toggle:hover {
 .close-button-alert:focus,
 .close-button-cart:hover,
 .close-button-cart:focus {
-    color: black;
+    color: var(--menu-hover-color); /* Use theme variable */
     text-decoration: none;
-    cursor: pointer;
 }
 
 /* Cart count styling */
 .cart-count {
-    background-color: red;
-    color: white;
+    background-color: var(--cart-count-bg-light); /* Teal-like in light mode */
+    color: var(--cart-count-text-light); /* Black text in light mode */
     border-radius: 50%;
     padding: 2px 6px;
     font-size: 0.7em;
     vertical-align: super;
     margin-left: 5px;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Dark mode specific for cart count */
+body.dark-theme .cart-count {
+    background-color: var(--cart-count-bg-dark); /* Orange-like in dark mode */
+    color: var(--cart-count-text-dark); /* Black text in dark mode */
 }
 
 
@@ -986,8 +996,8 @@ body.dark-theme .theme-toggle:hover {
     list-style: none;
     padding: 0;
     margin: 20px 0;
-    max-height: 300px;
-    overflow-y: auto;
+    max-height: 300px; /* Limit height for scroll if many items */
+    overflow-y: auto; /* Enable scrolling for long lists */
     text-align: left;
 }
 
@@ -996,7 +1006,8 @@ body.dark-theme .theme-toggle:hover {
     justify-content: space-between;
     align-items: center;
     padding: 10px 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--cart-item-border); /* Use theme variable */
+    color: var(--modal-text-color); /* Use theme variable */
 }
 
 .cart-item:last-child {
@@ -1005,17 +1016,17 @@ body.dark-theme .theme-toggle:hover {
 
 .cart-item-info {
     flex-grow: 1;
-    display: flex;
+    display: flex; /* Enable flex for image and text alignment */
     align-items: center;
-    gap: 10px;
+    gap: 10px; /* Space between image and text */
 }
 
 .cart-item-thumbnail {
-    width: 50px;
+    width: 50px; /* Small thumbnail size */
     height: 50px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid #eee;
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    border-radius: 5px; /* Slightly rounded corners for the thumbnail */
+    border: 1px solid #eee; /* Light border for the thumbnail */
 }
 
 .cart-item-price {
@@ -1027,6 +1038,7 @@ body.dark-theme .theme-toggle:hover {
     font-size: 1.2em;
     font-weight: bold;
     margin-top: 20px;
+    color: var(--modal-text-color); /* Use theme variable */
 }
 
 .cart-actions {
@@ -1043,74 +1055,193 @@ body.dark-theme .theme-toggle:hover {
     display: inline-block;
     margin-top: 10px;
     padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
+    background-color: var(--modal-button-bg); /* Using modal button vars */
+    color: var(--modal-button-text); /* Using modal button vars */
     text-decoration: none;
     border-radius: 5px;
-    transition: background-color 0.3s ease;
-    width: auto;
-    min-width: 120px;
+    transition: background 0.5s ease, color 0.5s ease;
+    width: auto; /* Allow width to adjust based on content */
+    min-width: 120px; /* Ensure a minimum width */
     border: none;
     cursor: pointer;
-    font-size: 1em;
+    font-size: 1em; /* Adjust font size if needed */
 }
 
 #add-to-cart-modal-btn:hover,
 #custom-alert-ok-btn:hover,
 #clear-cart-btn:hover,
 #checkout-btn:hover {
-    background-color: #0056b3;
+    background-color: var(--modal-button-hover-bg); /* Using modal button hover vars */
+    color: var(--modal-button-hover-text); /* Using modal button hover vars */
 }
 
 /* Specific adjustment for cart action buttons to space them out */
 .cart-actions button {
-    margin: 0 5px;
+    margin: 0 5px; /* Add some margin between buttons */
 }
 
 /* Styling for size option buttons */
 .size-options button {
     padding: 10px 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--card-button-bg); /* Use a themed border */
     border-radius: 5px;
-    background-color: #f0f0f0;
-    color: #333;
+    background-color: var(--size-button-bg); /* Themed background */
+    color: var(--size-button-text); /* Themed text color */
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     min-width: 60px;
-    font-weight: bold;
+    font-weight: bold; /* Make size text bold */
 }
 
 .size-options button:hover {
-    background-color: #e0e0e0;
-    color: #000;
-    border-color: #bbb;
+    background-color: var(--size-button-hover-bg);
+    color: var(--size-button-hover-text);
+    border-color: var(--size-button-hover-bg);
 }
 
 .size-options button.selected {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
+    background-color: var(--size-button-selected-bg);
+    color: var(--size-button-selected-text);
+    border-color: var(--size-button-selected-bg);
     font-weight: bold;
 }
 
 /* Styling for remove item button in cart popup */
 .remove-item-btn {
-    background-color: #dc3545;
-    color: white;
+    background-color: var(--remove-button-bg);
+    color: var(--remove-button-text);
     border: none;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
+    border-radius: 50%; /* Make it circular */
+    width: 25px; /* Small fixed width */
+    height: 25px; /* Small fixed height */
     font-size: 1em;
     cursor: pointer;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: background-color 0.3s ease;
-    margin-left: 10px;
-    flex-shrink: 0;
+    margin-left: 10px; /* Space from item price */
+    flex-shrink: 0; /* Prevent shrinking */
 }
 
 .remove-item-btn:hover {
-    background-color: #c82333;
+    background-color: var(--remove-button-hover-bg);
+}
+
+/* Filter Modal Styles */
+.filter-modal .modal-content {
+    background-color: var(--modal-content-bg); /* Use theme variable */
+    max-width: 600px; /* Adjust max-width for filter modal */
+    text-align: left; /* Align content to the left */
+}
+
+.filter-modal h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--modal-text-color);
+}
+
+.filter-options-group {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--cart-item-border); /* Separator between groups */
+}
+
+.filter-options-group:last-of-type {
+    border-bottom: none; /* No border for the last group */
+}
+
+.filter-options-group h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: var(--modal-text-color);
+}
+
+.filter-checkbox-group {
+    display: flex;
+    flex-wrap: wrap; /* Allow checkboxes to wrap */
+    gap: 10px; /* Space between checkbox items */
+}
+
+.filter-checkbox-group .checkbox-item {
+    display: flex;
+    align-items: center;
+    min-width: 120px; /* Ensure a minimum width for each checkbox item */
+}
+
+.filter-checkbox-group input[type="checkbox"] {
+    /* Custom checkbox styling */
+    appearance: none; /* Hide default checkbox */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--text-color); /* Border color based on theme */
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 8px;
+    position: relative;
+    flex-shrink: 0; /* Prevent shrinking */
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-checkbox-group input[type="checkbox"]:checked {
+    background-color: var(--menu-hover-color); /* Fill with accent color when checked */
+    border-color: var(--menu-hover-color);
+}
+
+.filter-checkbox-group input[type="checkbox"]:checked::after {
+    /* Custom checkmark */
+    content: '\2713'; /* Unicode checkmark */
+    font-size: 14px;
+    color: var(--size-button-selected-text); /* Use theme variable for checkmark color */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.filter-checkbox-group .checkbox-label {
+    color: var(--modal-text-color);
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+#filter-apply-btn {
+    display: block; /* Make it a block button */
+    width: 100%; /* Full width */
+    margin-top: 30px; /* Space above button */
+    padding: 12px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: var(--modal-button-bg); /* Use theme variable */
+    color: var(--modal-button-text); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#filter-apply-btn:hover {
+    background-color: var(--modal-button-hover-bg); /* Use theme variable */
+    color: var(--modal-button-hover-text); /* Use theme variable */
+}
+
+/* Close button for filter modal */
+.close-button-filter {
+    color: var(--text-color); /* Use theme variable */
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button-filter:hover,
+.close-button-filter:focus {
+    color: var(--menu-hover-color); /* Use theme variable */
+    text-decoration: none;
 }
